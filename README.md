@@ -1,6 +1,6 @@
-# 🎉 Event RSVP – AWS Full-Stack Tutorial
+# 🎉 Event RSVP – AWS Full-Stack 
 
-A simple AWS-powered app that lists events, shows details & stats, and accepts RSVPs.  
+A simple AWS-powered app that lists events, shows details & stats, and accepts RSVPs.
 
 Watch Full Tutorial Here:
 
@@ -15,17 +15,24 @@ Watch Full Tutorial Here:
 ## 📁 Project Structure
 
 ```
-.
-├── index.html           # Main UI
-├── style.css            # Styling
-├── app.js               # Entry script (loads events)
-├── events.js            # Event logic + modal + RSVP
-├── utils.js             # API helpers & formatters
-├── index.js             # Lambda backend handler
-├── database-notes.txt   # SQL Commands
-├── package.json
+event-rsvp-aws/
+├── frontend/
+│   ├── index.html           # Main UI
+│   ├── style.css            # Styling
+│   ├── app.js               # Entry script (loads events)
+│   ├── events.js            # Event logic + modal + RSVP
+│   └── utils.js             # API helpers & formatters
+│
+├── backend/
+│   ├── index.js             # Lambda handler
+│   └── package.json         # Backend dependencies
+│
+├── database/
+│   └── schema.sql           # SQL commands
+│
+├── .gitignore
 ├── package-lock.json
-└── .gitignore
+└── README.md
 ```
 
 **.gitignore**
@@ -52,6 +59,7 @@ Set these **environment variables** in your Lambda configuration. Feel free to c
 
 **Install dependencies**
 ```bash
+cd backend
 npm install
 ```
 
@@ -73,8 +81,8 @@ Make sure **CORS** is set up properly.
 
 ### Hosting (S3 + CloudFront)
 
-1. Upload all frontend files (`index.html`, `.css`, `.js`) to your S3 bucket.  
-2. Create a **CloudFront distribution** pointing to that bucket.  
+1. Upload all frontend files inside the `frontend/` folder to your S3 bucket.
+2. Create a **CloudFront distribution** pointing to that bucket.
 3. Set **Default Root Object** to `index.html`.
 
 ---
@@ -83,18 +91,18 @@ Make sure **CORS** is set up properly.
 
 When you update your HTML, CSS, or JS and upload to S3, CloudFront might still serve old cached files.
 
-## CloudFront Invalidation (Console)
+### CloudFront Invalidation (Console)
 
-1. Go to **CloudFront → your distribution → Invalidations → Create invalidation**  
+1. Go to **CloudFront → your distribution → Invalidations → Create invalidation**
 2. Enter:
    ```
    /*
    ```
    This clears the entire cache.
-3. Wait for the status to show **Completed**.  
-4. Go back to your site and **hard refresh**:  
-   - **Windows:** `Ctrl + F5`  
-   - **Mac:** `Cmd + Shift + R`  
+3. Wait for the status to show **Completed**.
+4. Go back to your site and **hard refresh**:
+   - **Windows:** `Ctrl + F5`
+   - **Mac:** `Cmd + Shift + R`
    - *(then refresh ✨)*
 
 ---
